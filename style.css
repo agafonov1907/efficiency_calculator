@@ -1,0 +1,429 @@
+/* style.css */
+
+:root {
+    --gov-blue: #0b3c84;
+    --gov-red: #d2232a;
+    --gov-bg: #f5f7fb;
+    --gov-border: #dde2ee;
+    --gov-white: #ffffff;
+    --text-main: #333333;
+    --text-secondary: #666666;
+    --help-color: #0b3c84;
+    --radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--gov-bg);
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+/* --- Header --- */
+.site-header {
+    background-color: var(--gov-blue);
+    color: var(--gov-white);
+    border-bottom: 4px solid var(--gov-red);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-symbol {
+    width: 32px;
+    height: 32px;
+    background-color: var(--gov-white);
+    border-radius: var(--radius);
+    position: relative;
+}
+.logo-symbol::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--gov-blue);
+    border-radius: 50%;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.logo-subtitle {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.main-content {
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+/* --- Breadcrumbs & Titles --- */
+.breadcrumbs {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: var(--gov-blue);
+}
+
+/* --- Cards --- */
+.card {
+    background-color: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.settings-card {
+    border-left: 4px solid var(--gov-blue);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gov-border);
+    color: var(--gov-blue);
+}
+
+/* --- Accordion --- */
+.accordion-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.accordion-header {
+    padding: 15px 20px;
+    background-color: var(--gov-white);
+    border-bottom: 1px solid var(--gov-border);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--gov-blue);
+}
+
+.accordion-header:hover {
+    background-color: #f0f4ff;
+}
+
+.accordion-title {
+    font-size: 1rem;
+}
+
+.accordion-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gov-blue);
+}
+
+.accordion-content {
+    padding: 20px;
+    background-color: #fafbfc;
+}
+
+/* --- Forms --- */
+.form-block {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--gov-border);
+}
+
+.form-block:last-child {
+    border-bottom: none;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+/* Help Icon Styles */
+.help-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background-color: var(--help-color);
+    color: var(--gov-white);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: help;
+    flex-shrink: 0;
+}
+
+.help-icon:hover {
+    background-color: #082d63;
+}
+
+/* Help Text Styles */
+.help-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+input, select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--gov-blue);
+    border-color: var(--gov-blue);
+}
+
+.score-field {
+    margin-top: 15px;
+    background-color: var(--gov-white);
+    padding: 15px;
+    border-radius: var(--radius);
+    border: 1px solid var(--gov-border);
+}
+
+.result-line {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--gov-blue);
+    background-color: #e7f1ff;
+    padding: 10px;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--gov-blue);
+}
+
+/* --- Buttons --- */
+.action-block {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    justify-content: center;
+}
+
+.button-primary, .button-secondary {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.button-primary {
+    background-color: var(--gov-blue);
+    color: var(--gov-white);
+}
+
+.button-primary:hover {
+    background-color: #082d63;
+}
+
+.button-secondary {
+    background-color: var(--gov-white);
+    color: var(--gov-blue);
+    border: 1px solid var(--gov-blue);
+}
+
+.button-secondary:hover {
+    background-color: #f0f4ff;
+}
+
+/* --- Results --- */
+.result-card {
+    border-left: 5px solid var(--gov-blue);
+    margin-top: 40px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.results-table th, .results-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--gov-border);
+}
+
+.results-table th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.val-success {
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+.val-bold {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--gov-blue);
+}
+
+/* --- Badges & Notices --- */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge-success { background-color: #2e7d32; }
+.badge-primary { background-color: var(--gov-blue); }
+.badge-warning { background-color: #f57c00; }
+.badge-danger { background-color: var(--gov-red); }
+
+.notice {
+    background-color: #e3f2fd;
+    border-left: 4px solid var(--gov-blue);
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--gov-white);
+    border-top: 1px solid var(--gov-border);
+    padding: 30px 0;
+    margin-top: 50px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* --- Mobile Adaptivity --- */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .action-block {
+        flex-direction: column;
+    }
+    
+    .button-primary, .button-secondary {
+        width: 100%;
+    }
+
+    .accordion-header {
+        padding: 12px 15px;
+    }
+
+    .accordion-title {
+        font-size: 0.9rem;
+    }
+
+    .accordion-content {
+        padding: 15px;
+    }
+
+    .help-icon {
+        width: 14px;
+        height: 14px;
+        font-size: 10px;
+    }
+}
+
+/* --- Print Styles --- */
+@media print {
+    .site-header, .site-footer, .action-block, .accordion-header {
+        display: none;
+    }
+    
+    .accordion-content {
+        display: block !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор эффективности ИИ | Костромская область</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="site-logo">
+                <div class="logo-symbol"></div>
+                <div class="logo-text">
+                    <span class="logo-title">КАЛЬКУЛЯТОР ИИ</span>
+                    <span class="logo-subtitle">Методика РОИВ и ОМСУ Костромской области</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        
+        <div class="breadcrumbs">
+            <span>Главная</span> / <span>Инструменты</span> / <span>Расчет эффективности</span>
+        </div>
+
+        <h1 class="page-title">Расчет социально-экономической эффективности</h1>
+        
+        <div class="notice">
+            <strong>Внимание:</strong> Расчет производится в соответствии с Проектом методики (Раздел 3). 
+            Все значения вводятся в тысячах рублей, если не указано иное.
+        </div>
+
+        <!-- Блок общих настроек -->
+        <div class="card settings-card">
+            <h2 class="card-title">⚙️ Общие параметры расчета</h2>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="planHorizon">
+                        Горизонт планирования (n), лет
+                        <span class="help-icon" title="Период, за который рассчитывается эффект (обычно 1-3 года)">❓</span>
+                    </label>
+                    <input type="number" id="planHorizon" value="1" min="1">
+                    <span class="help-text">Например: 1, 2 или 3 года</span>
+                </div>
+                <div class="form-field">
+                    <label for="salaryGrowth">
+                        Рост зарплат (%)
+                        <span class="help-icon" title="Планируемый ежегодный рост заработных плат">❓</span>
+                    </label>
+                    <input type="number" id="salaryGrowth" value="4" step="0.1">
+                    <span class="help-text">Рекомендуемое значение: 4%</span>
+                </div>
+                <div class="form-field">
+                    <label for="inflation">
+                        Инфляция (%)
+                        <span class="help-icon" title="Уровень инфляции для корректировки затрат">❓</span>
+                    </label>
+                    <input type="number" id="inflation" value="5" step="0.1">
+                    <span class="help-text">Рекомендуемое значение: 5%</span>
+                </div>
+                <div class="form-field">
+                    <label for="remoteCoeff">
+                        Коэф. удаленности (Kуд)
+                        <span class="help-icon" title="Повышающий коэффициент для сельских территорий">❓</span>
+                    </label>
+                    <select id="remoteCoeff">
+                        <option value="1">Нет (1.0)</option>
+                        <option value="1.2">Малые населенные пункты (1.2)</option>
+                        <option value="1.5">Сельские территории (1.5)</option>
+                    </select>
+                    <span class="help-text">Для городских округов выберите 1.0</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="calcForm">
+            <!-- Секция 1 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type1')">
+                    <span class="accordion-title">📊 Тип 1: Уменьшение издержек внутри ведомства</span>
+                    <span class="accordion-icon" id="icon-type1">+</span>
+                </div>
+                <div class="accordion-content" id="type1">
+                    <div class="form-block">
+                        <h3 class="block-title">3.1.1. Через сокращение времени (часы)</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Трудозатраты ДО (час)<span class="help-icon" title="Сколько часов тратилось до внедрения ИИ">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_1_res" id="t1_1_before">
+                                <span class="help-text">На один процесс/операцию</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Трудозатраты ПОСЛЕ (час)<span class="help-icon" title="Сколько часов тратится после внедрения ИИ">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_1_res" id="t1_1_after">
+                                <span class="help-text">На один процесс/операцию</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость часа (тыс. руб.)<span class="help-icon" title="Средняя стоимость часа работы сотрудника">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_1_res" id="t1_1_cost" value="1.25">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Кол-во операций<span class="help-icon" title="Сколько раз выполняется операция в год">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_1_res" id="t1_1_ops" value="1">
+                                <span class="help-text">В год</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t1_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.1.2. Через сокращение штатных единиц</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Штат ДО (ед.)<span class="help-icon" title="Количество сотрудников до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_2_res" id="t1_2_before">
+                                <span class="help-text">Человек</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Штат ПОСЛЕ (ед.)<span class="help-icon" title="Количество сотрудников после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_2_res" id="t1_2_after">
+                                <span class="help-text">Человек</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Средняя годовая ЗП (тыс. руб.)<span class="help-icon" title="Средняя зарплата сотрудника за год">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_2_res" id="t1_2_salary" value="600">
+                                <span class="help-text">С учетом всех выплат</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t1_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.1.3. Через прямые затраты</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Затраты ДО (тыс. руб.)<span class="help-icon" title="Расходы до внедрения ИИ">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_3_res" id="t1_3_before">
+                                <span class="help-text">На материалы, услуги и т.д.</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Затраты ПОСЛЕ (тыс. руб.)<span class="help-icon" title="Расходы после внедрения ИИ">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t1_3_res" id="t1_3_after">
+                                <span class="help-text">На материалы, услуги и т.д.</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t1_3_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта для интегрального показателя (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type1" min="0" max="100" placeholder="На основе рассчитанной экономии">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 2 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type2')">
+                    <span class="accordion-title">💰 Тип 2: Увеличение дохода в бюджет</span>
+                    <span class="accordion-icon" id="icon-type2">+</span>
+                </div>
+                <div class="accordion-content" id="type2">
+                    <div class="form-block">
+                        <h3 class="block-title">3.2.1. Через налоговые поступления</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Поступления ДО (тыс. руб.)<span class="help-icon" title="Налоговые поступления до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_1_res" id="t2_1_before">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Поступления ПОСЛЕ (тыс. руб.)<span class="help-icon" title="Налоговые поступления после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_1_res" id="t2_1_after">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Ожидаемый рост поступлений (%)<span class="help-icon" title="Прогнозируемый рост налогов">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_1_res" id="t2_1_growth" value="0">
+                                <span class="help-text">Если не известно, оставьте 0</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Доп. доход: <span id="t2_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.2.2. Через штрафы</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Штрафы ДО (тыс. руб.)<span class="help-icon" title="Сумма штрафов до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_2_res" id="t2_2_before">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Штрафы ПОСЛЕ (тыс. руб.)<span class="help-icon" title="Сумма штрафов после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_2_res" id="t2_2_after">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Рост штрафов (%)<span class="help-icon" title="Прогнозируемый рост штрафов">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t2_2_res" id="t2_2_growth" value="0">
+                                <span class="help-text">Если не известно, оставьте 0</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Доп. доход: <span id="t2_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type2" min="0" max="100">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 3 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type3')">
+                    <span class="accordion-title">👥 Тип 3: Снижение издержек на получение госуслуг</span>
+                    <span class="accordion-icon" id="icon-type3">+</span>
+                </div>
+                <div class="accordion-content" id="type3">
+                    <div class="form-block">
+                        <h3 class="block-title">3.3.1. Через сокращение обращений</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Обращения ДО<span class="help-icon" title="Количество обращений до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_1_res" id="t3_1_before">
+                                <span class="help-text">На одну услугу</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Обращения ПОСЛЕ<span class="help-icon" title="Количество обращений после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_1_res" id="t3_1_after">
+                                <span class="help-text">На одну услугу</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость обработки (тыс. руб.)<span class="help-icon" title="Стоимость обработки одного обращения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_1_res" id="t3_1_cost">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Количество услуг в год<span class="help-icon" title="Сколько услуг оказывается в год">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_1_res" id="t3_1_services">
+                                <span class="help-text">Общее число</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t3_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.3.2. Через сокращение времени услуги</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Время ДО (мин)<span class="help-icon" title="Время оказания услуги до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_2_res" id="t3_2_before">
+                                <span class="help-text">На одну услугу</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Время ПОСЛЕ (мин)<span class="help-icon" title="Время оказания услуги после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_2_res" id="t3_2_after">
+                                <span class="help-text">На одну услугу</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость часа (тыс. руб.)<span class="help-icon" title="Стоимость часа работы сотрудника">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_2_res" id="t3_2_cost">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Заявок в год<span class="help-icon" title="Количество заявок в год">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t3_2_res" id="t3_2_apps">
+                                <span class="help-text">Общее число</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t3_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type3" min="0" max="100">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 4 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type4')">
+                    <span class="accordion-title">😊 Тип 4: Повышение удовлетворенности потребителей</span>
+                    <span class="accordion-icon" id="icon-type4">+</span>
+                </div>
+                <div class="accordion-content" id="type4">
+                    <div class="form-block">
+                        <h3 class="block-title">3.4.1. Через снижение доли отказов</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Доля отказов ДО (%)<span class="help-icon" title="Процент отказов до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_1_res" id="t4_1_before">
+                                <span class="help-text">Например: 5 для 5%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Доля отказов ПОСЛЕ (%)<span class="help-icon" title="Процент отказов после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_1_res" id="t4_1_after">
+                                <span class="help-text">Например: 2 для 2%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость обработки отказа (тыс. руб.)<span class="help-icon" title="Затраты на обработку одного отказа">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_1_res" id="t4_1_cost">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Общее число заявок<span class="help-icon" title="Всего заявок за период">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_1_res" id="t4_1_total">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t4_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.4.2. Через снижение жалоб</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Доля жалоб ДО (%)<span class="help-icon" title="Процент жалоб до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_2_res" id="t4_2_before">
+                                <span class="help-text">Например: 3 для 3%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Доля жалоб ПОСЛЕ (%)<span class="help-icon" title="Процент жалоб после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_2_res" id="t4_2_after">
+                                <span class="help-text">Например: 1 для 1%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость обработки жалобы (тыс. руб.)<span class="help-icon" title="Затраты на обработку одной жалобы">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_2_res" id="t4_2_cost">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Общее число обращений<span class="help-icon" title="Всего обращений за период">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_2_res" id="t4_2_total">
+                                <span class="help-text">За отчётный период</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t4_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.4.3. Через расширение покрытия услуг</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Доля охвата ДО (%)<span class="help-icon" title="Процент охвата до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_3_res" id="t4_3_before">
+                                <span class="help-text">Например: 50 для 50%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Доля охвата ПОСЛЕ (%)<span class="help-icon" title="Процент охвата после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_3_res" id="t4_3_after">
+                                <span class="help-text">Например: 80 для 80%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Средний доход на душу (тыс. руб.)<span class="help-icon" title="Среднедушевой доход населения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_3_res" id="t4_3_income">
+                                <span class="help-text">По данным статистики</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Коэф. удовлетворенности<span class="help-icon" title="Коэффициент удовлетворённости услугой">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_3_res" id="t4_3_sat" value="1">
+                                <span class="help-text">От 0 до 1</span>
+                            </div>
+                            <div class="form-field full-width">
+                                <label>Количество охваченных граждан<span class="help-icon" title="Число граждан, получающих услугу">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t4_3_res" id="t4_3_people">
+                                <span class="help-text">Общее число</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Эффект: <span id="t4_3_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type4" min="0" max="100">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 5 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type5')">
+                    <span class="accordion-title">🏢 Тип 5: Уменьшение административных барьеров</span>
+                    <span class="accordion-icon" id="icon-type5">+</span>
+                </div>
+                <div class="accordion-content" id="type5">
+                    <div class="form-block">
+                        <h3 class="block-title">3.5.1. Снижение запросов к бизнесу</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Запросы ДО<span class="help-icon" title="Количество запросов до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_1_res" id="t5_1_before">
+                                <span class="help-text">К одному юрлицу в год</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Запросы ПОСЛЕ<span class="help-icon" title="Количество запросов после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_1_res" id="t5_1_after">
+                                <span class="help-text">К одному юрлицу в год</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость обработки (тыс. руб.)<span class="help-icon" title="Стоимость обработки одного запроса">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_1_res" id="t5_1_cost">
+                                <span class="help-text">Для бизнеса</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Количество юрлиц<span class="help-icon" title="Число юридических лиц в территории">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_1_res" id="t5_1_companies">
+                                <span class="help-text">В зоне охвата</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t5_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.5.2. Снижение очных проверок</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Проверки ДО<span class="help-icon" title="Количество проверок до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_2_res" id="t5_2_before">
+                                <span class="help-text">К одной компании в год</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Проверки ПОСЛЕ<span class="help-icon" title="Количество проверок после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_2_res" id="t5_2_after">
+                                <span class="help-text">К одной компании в год</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость проверки (тыс. руб.)<span class="help-icon" title="Стоимость одной проверки">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_2_res" id="t5_2_cost">
+                                <span class="help-text">Для бизнеса</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Количество компаний<span class="help-icon" title="Число компаний в территории">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_2_res" id="t5_2_companies">
+                                <span class="help-text">В зоне охвата</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t5_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.5.3. Сокращение показателей отчетности</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Показатели ДО<span class="help-icon" title="Число показателей до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_3_res" id="t5_3_before">
+                                <span class="help-text">В одной форме отчётности</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Показатели ПОСЛЕ<span class="help-icon" title="Число показателей после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_3_res" id="t5_3_after">
+                                <span class="help-text">В одной форме отчётности</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Время на показатель (час)<span class="help-icon" title="Время заполнения одного показателя">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_3_res" id="t5_3_time">
+                                <span class="help-text">На один показатель</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость часа (тыс. руб.)<span class="help-icon" title="Стоимость часа работы сотрудника">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_3_res" id="t5_3_cost">
+                                <span class="help-text">По данным бухгалтерии</span>
+                            </div>
+                            <div class="form-field full-width">
+                                <label>Количество отчетов в год<span class="help-icon" title="Сколько отчётов сдаётся в год">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t5_3_res" id="t5_3_reports">
+                                <span class="help-text">Общее число</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t5_3_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type5" min="0" max="100">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 6 -->
+            <div class="card accordion-card">
+                <div class="accordion-header" onclick="toggleAccordion('type6')">
+                    <span class="accordion-title">🛡️ Тип 6: Снижение ущерба</span>
+                    <span class="accordion-icon" id="icon-type6">+</span>
+                </div>
+                <div class="accordion-content" id="type6">
+                    <div class="form-block">
+                        <h3 class="block-title">3.6.1. Снижение заболеваемости</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Доля заболевших ДО (%)<span class="help-icon" title="Процент заболевших до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_1_res" id="t6_1_before">
+                                <span class="help-text">Например: 10 для 10%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Доля заболевших ПОСЛЕ (%)<span class="help-icon" title="Процент заболевших после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_1_res" id="t6_1_after">
+                                <span class="help-text">Например: 5 для 5%</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Количество в группе<span class="help-icon" title="Численность целевой группы">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_1_res" id="t6_1_group">
+                                <span class="help-text">Человек</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Стоимость лечения (тыс. руб.)<span class="help-icon" title="Стоимость лечения одного случая">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_1_res" id="t6_1_cost">
+                                <span class="help-text">На одного пациента</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t6_1_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.6.2. Снижение инцидентов ЧС</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Инциденты ДО<span class="help-icon" title="Количество инцидентов до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_2_res" id="t6_2_before">
+                                <span class="help-text">В год</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Инциденты ПОСЛЕ<span class="help-icon" title="Количество инцидентов после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_2_res" id="t6_2_after">
+                                <span class="help-text">В год</span>
+                            </div>
+                            <div class="form-field full-width">
+                                <label>Средняя стоимость ликвидации (тыс. руб.)<span class="help-icon" title="Стоимость ликвидации одного инцидента">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_2_res" id="t6_2_cost">
+                                <span class="help-text">На один инцидент</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t6_2_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-block">
+                        <h3 class="block-title">3.6.3. Снижение рисков ИБ</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Риски ДО<span class="help-icon" title="Количество рисков до внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_3_res" id="t6_3_before">
+                                <span class="help-text">Выявленных рисков</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Риски ПОСЛЕ<span class="help-icon" title="Количество рисков после внедрения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_3_res" id="t6_3_after">
+                                <span class="help-text">Выявленных рисков</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Средний ущерб за риск (тыс. руб.)<span class="help-icon" title="Средний ущерб от одного риска">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_3_res" id="t6_3_cost">
+                                <span class="help-text">На один риск</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Доля отечественного ПО (0-1)<span class="help-icon" title="Доля российского программного обеспечения">❓</span></label>
+                                <input type="number" class="calc-input" data-target="t6_3_res" id="t6_3_software" value="1" step="0.1">
+                                <span class="help-text">1 = 100% отечественное</span>
+                            </div>
+                        </div>
+                        <div class="result-line">💰 Экономия: <span id="t6_3_res">0</span> тыс. руб.</div>
+                    </div>
+                    <div class="form-field score-field">
+                        <label>📈 Оценка эффекта (0-100 баллов)<span class="help-icon" title="Экспертная оценка значимости эффекта">❓</span></label>
+                        <input type="number" id="score_type6" min="0" max="100">
+                        <span class="help-text">80-100: высокий эффект, 40-79: средний, 0-39: низкий</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-block">
+                <button type="button" class="button-primary" onclick="calculateIntegral()">📊 Рассчитать интегральный показатель</button>
+                <button type="button" class="button-secondary" onclick="window.print()">🖨 Печать отчета</button>
+            </div>
+        </form>
+
+        <!-- Результаты -->
+        <div id="resultCard" class="card result-card" style="display:none;">
+            <h2 class="card-title">📋 Итоговые результаты</h2>
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <tr>
+                        <th>Показатель</th>
+                        <th>Значение</th>
+                    </tr>
+                    <tr>
+                        <td>Общий экономический эффект</td>
+                        <td class="val-success"><span id="totalEconomic">0</span> тыс. руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Интегральный показатель (ИЭ_ИИ)</td>
+                        <td class="val-bold"><span id="integralScore">0</span></td>
+                    </tr>
+                    <tr>
+                        <td>Уровень эффективности</td>
+                        <td><span id="levelBadge" class="badge">Не рассчитано</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="notice" style="margin-top: 20px;">
+                <strong>💡 Интерпретация:</strong> <span id="interpretationText">Заполните данные и нажмите кнопку расчета.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Разработано на основе Проекта методики расчета эффективности внедрения ИИ в Костромской области.</p>
+            <p>Версия 1.0 | 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.innerText = '+';
+            } else {
+                content.style.display = 'block';
+                icon.innerText = '−';
+            }
+        }
+
+        document.querySelectorAll('.accordion-content').forEach(el => {
+            el.style.display = 'none';
+        });
+
+        const getVal = (id) => parseFloat(document.getElementById(id).value) || 0;
+        const setVal = (id, val) => document.getElementById(id).innerText = val.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+
+        const getN = () => getVal('planHorizon');
+        const getSalaryGrowth = () => getVal('salaryGrowth') / 100;
+        const getInflation = () => getVal('inflation') / 100;
+        const getKud = () => parseFloat(document.getElementById('remoteCoeff').value);
+
+        function calc() {
+            let t1_1 = (getVal('t1_1_before') - getVal('t1_1_after')) * getVal('t1_1_cost') * getVal('t1_1_ops') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t1_1_res', t1_1);
+            let t1_2 = (getVal('t1_2_before') - getVal('t1_2_after')) * getVal('t1_2_salary') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t1_2_res', t1_2);
+            let t1_3 = (getVal('t1_3_before') - getVal('t1_3_after')) * Math.pow(1 + getInflation(), getN());
+            setVal('t1_3_res', t1_3);
+            let t2_1 = (getVal('t2_1_after') - getVal('t2_1_before')) * Math.pow(1 + getVal('t2_1_growth')/100, getN());
+            setVal('t2_1_res', t2_1);
+            let t2_2 = (getVal('t2_2_after') - getVal('t2_2_before')) * Math.pow(1 + getVal('t2_2_growth')/100, getN());
+            setVal('t2_2_res', t2_2);
+            let t3_1 = (getVal('t3_1_before') - getVal('t3_1_after')) * getVal('t3_1_cost') * getVal('t3_1_services') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t3_1_res', t3_1);
+            let t3_2 = ((getVal('t3_2_before') - getVal('t3_2_after')) / 60) * getVal('t3_2_cost') * getVal('t3_2_apps') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t3_2_res', t3_2);
+            let t4_1 = ((getVal('t4_1_before') - getVal('t4_1_after')) / 100) * getVal('t4_1_cost') * getVal('t4_1_total') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t4_1_res', t4_1);
+            let t4_2 = ((getVal('t4_2_before') - getVal('t4_2_after')) / 100) * getVal('t4_2_cost') * getVal('t4_2_total') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t4_2_res', t4_2);
+            let t4_3 = ((getVal('t4_3_after') - getVal('t4_3_before')) / 100) * (getVal('t4_3_income') * getVal('t4_3_sat')) * getVal('t4_3_people') * Math.pow(1 + getInflation(), getN());
+            setVal('t4_3_res', t4_3);
+            let t5_1 = (getVal('t5_1_before') - getVal('t5_1_after')) * getVal('t5_1_cost') * getVal('t5_1_companies') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t5_1_res', t5_1);
+            let t5_2 = (getVal('t5_2_before') - getVal('t5_2_after')) * getVal('t5_2_cost') * getVal('t5_2_companies') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t5_2_res', t5_2);
+            let t5_3 = (getVal('t5_3_before') - getVal('t5_3_after')) * getVal('t5_3_time') * getVal('t5_3_cost') * getVal('t5_3_reports') * Math.pow(1 + getSalaryGrowth(), getN());
+            setVal('t5_3_res', t5_3);
+            let t6_1 = ((getVal('t6_1_before') - getVal('t6_1_after')) / 100) * getVal('t6_1_group') * getVal('t6_1_cost') * Math.pow(1 + getInflation(), getN());
+            setVal('t6_1_res', t6_1);
+            let t6_2 = (getVal('t6_2_before') - getVal('t6_2_after')) * getVal('t6_2_cost') * Math.pow(1 + getInflation(), getN());
+            setVal('t6_2_res', t6_2);
+            let t6_3 = (getVal('t6_3_before') - getVal('t6_3_after')) * getVal('t6_3_cost') * getVal('t6_3_software') * Math.pow(1 + getInflation(), getN());
+            setVal('t6_3_res', t6_3);
+
+            let total = t1_1 + t1_2 + t1_3 + t2_1 + t2_2 + t3_1 + t3_2 + t4_1 + t4_2 + t4_3 + t5_1 + t5_2 + t5_3 + t6_1 + t6_2 + t6_3;
+            let totalWithKud = total * getKud();
+            setVal('totalEconomic', totalWithKud);
+        }
+
+        function calculateIntegral() {
+            calc();
+            const weights = { t1: 0.25, t2: 0.20, t3: 0.15, t4: 0.15, t5: 0.15, t6: 0.10 };
+            const s1 = getVal('score_type1');
+            const s2 = getVal('score_type2');
+            const s3 = getVal('score_type3');
+            const s4 = getVal('score_type4');
+            const s5 = getVal('score_type5');
+            const s6 = getVal('score_type6');
+
+            let integral = (weights.t1 * s1) + (weights.t2 * s2) + (weights.t3 * s3) + 
+                           (weights.t4 * s4) + (weights.t5 * s5) + (weights.t6 * s6);
+            
+            document.getElementById('resultCard').style.display = 'block';
+            setVal('integralScore', integral);
+
+            let badge = document.getElementById('levelBadge');
+            let text = document.getElementById('interpretationText');
+            badge.className = 'badge ';
+            
+            if (integral >= 80) {
+                badge.classList.add('badge-success');
+                badge.innerText = 'Высокий';
+                text.innerText = 'Проект демонстрирует значимые социально-экономические результаты, рекомендуется к масштабированию.';
+            } else if (integral >= 60) {
+                badge.classList.add('badge-primary');
+                badge.innerText = 'Средний';
+                text.innerText = 'Проект эффективен, требует точечной оптимизации.';
+            } else if (integral >= 40) {
+                badge.classList.add('badge-warning');
+                badge.innerText = 'Низкий';
+                text.innerText = 'Проект требует доработки, повторной оценки целесообразности.';
+            } else {
+                badge.classList.add('badge-danger');
+                badge.innerText = 'Неудовлетворительный';
+                text.innerText = 'Проект неэффективен, рекомендуется пересмотр подхода.';
+            }
+            document.getElementById('resultCard').scrollIntoView({behavior: 'auto'});
+        }
+
+        document.querySelectorAll('.calc-input').forEach(input => {
+            input.addEventListener('input', calc);
+        });
+    </script>
+</body>
+</html>
